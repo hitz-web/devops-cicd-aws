@@ -12,7 +12,6 @@ This project demonstrates how DevOps automation can streamline application testi
 
 The following diagram illustrates the complete workflow:
 
-
 ```mermaid
 flowchart TD
     A["Developer"] -->|"Git Push"| B["GitHub Repository"]
@@ -26,8 +25,13 @@ flowchart TD
     H --> J["Build Docker Image"]
     J --> K["Push Image to Docker Hub"]
     K --> L["Published Docker Image"]
-    L --> M["Run Container Locally"]
+    L --> M["Pull and Run Container Locally"]
 
+    style G fill:#166534,color:#fff
+    style K fill:#1d4ed8,color:#fff
+    style I fill:#991b1b,color:#fff
+    style M fill:#166534,color:#fff
+```
 
 ## Technologies Used
 
@@ -109,7 +113,7 @@ Start the application:
 npm start
 ```
 
-Open:
+Open the application:
 
 `http://localhost:3000`
 
@@ -134,7 +138,7 @@ docker run -d \
   hitz10/devops-cicd-app:latest
 ```
 
-Open:
+Open the application:
 
 `http://localhost:3000`
 
@@ -161,6 +165,11 @@ Pull command:
 ```bash
 docker pull hitz10/devops-cicd-app:latest
 ```
+
+The pipeline publishes Docker images with:
+
+- `latest` tag
+- Git commit SHA tag
 
 ## GitHub Actions Secrets
 
@@ -193,3 +202,5 @@ Sensitive credentials are stored in GitHub Actions Secrets and are not included 
 **Hitesh Sonawane**
 
 GitHub: https://github.com/hitz-web
+
+Project Repository: https://github.com/hitz-web/devops-cicd-aws
