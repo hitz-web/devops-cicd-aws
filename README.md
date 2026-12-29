@@ -1,13 +1,37 @@
-
 # Automated CI/CD Pipeline with Docker and GitHub Actions
 
-A Node.js application with an automated Continuous Integration and Continuous Deployment (CI/CD) pipeline using GitHub Actions and Docker.
+A Node.js application with an automated Continuous Integration and Continuous Delivery (CI/CD) pipeline using GitHub Actions and Docker.
 
 Every push to the `main` branch automatically runs application tests, builds a Docker image, and publishes it to Docker Hub.
 
 ## Project Overview
 
-This project demonstrates how to automate application testing, Docker image building, and publishing using GitHub Actions.
+This project demonstrates how DevOps automation can streamline application testing, Docker image building, and publishing through GitHub Actions.
+
+## CI/CD Architecture
+
+The following diagram illustrates the complete workflow:
+
+```mermaid
+flowchart TD
+    A[Developer] -->|Git Push| B[GitHub Repository]
+    B --> C[GitHub Actions Workflow]
+    C --> D[Checkout Repository]
+    D --> E[Setup Node.js]
+    E --> F[Install Dependencies]
+    F --> G[Run Automated Tests]
+    G -->|Tests Passed| H[Login to Docker Hub]
+    G -->|Tests Failed| I[Stop Pipeline]
+    H --> J[Build Docker Image]
+    J --> K[Push Image to Docker Hub]
+    K --> L[Published Docker Image]
+    L --> M[Pull and Run Container Locally]
+
+    style G fill:#166534,color:#fff
+    style K fill:#1d4ed8,color:#fff
+    style I fill:#991b1b,color:#fff
+    style M fill:#166534,color:#fff
+```
 
 ## Technologies Used
 
@@ -19,36 +43,6 @@ This project demonstrates how to automate application testing, Docker image buil
 - GitHub Actions
 - Supertest
 - Node.js Test Runner
-
-## Project Architecture
-
-```text
-Developer
-    |
-    v
-GitHub Repository
-    |
-    v
-GitHub Actions Workflow
-    |
-    +----------------------+
-    |                      |
-    v                      v
-Install Dependencies   Run Tests
-    |                      |
-    +----------+-----------+
-               |
-               v
-       Docker Build
-               |
-               v
-        Docker Hub
-               |
-         +-----+-----+
-         |           |
-         v           v
-       latest     Commit SHA
-```
 
 ## CI/CD Pipeline
 
@@ -79,6 +73,20 @@ npm install
 npm test
 ```
 
+## Project Screenshots
+
+### GitHub Actions CI/CD Pipeline
+
+![GitHub Actions](screenshots/github-actions.png)
+
+### Docker Hub Repository
+
+![Docker Hub](screenshots/docker-hub.png)
+
+### Running Application
+
+![Application](screenshots/application.png)
+
 ## Run Locally
 
 Clone the repository:
@@ -107,15 +115,11 @@ npm start
 
 Open:
 
-```text
-http://localhost:3000
-```
+`http://localhost:3000`
 
 Health endpoint:
 
-```text
-http://localhost:3000/health
-```
+`http://localhost:3000/health`
 
 ## Run with Docker
 
@@ -136,9 +140,7 @@ docker run -d \
 
 Open:
 
-```text
-http://localhost:3000
-```
+`http://localhost:3000`
 
 Stop the container:
 
@@ -175,7 +177,7 @@ Sensitive credentials are stored in GitHub Actions Secrets and are not included 
 
 ## Key Features
 
-- Automated CI pipeline.
+- Automated CI/CD pipeline.
 - Automated application testing.
 - Docker containerization.
 - Automated Docker image publishing.
@@ -192,6 +194,6 @@ Sensitive credentials are stored in GitHub Actions Secrets and are not included 
 
 ## Author
 
-Hitesh Sonawane
+**Hitesh Sonawane**
 
 GitHub: https://github.com/hitz-web
