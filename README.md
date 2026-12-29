@@ -12,26 +12,22 @@ This project demonstrates how DevOps automation can streamline application testi
 
 The following diagram illustrates the complete workflow:
 
+
 ```mermaid
 flowchart TD
-    A[Developer] -->|Git Push| B[GitHub Repository]
-    B --> C[GitHub Actions Workflow]
-    C --> D[Checkout Repository]
-    D --> E[Setup Node.js]
-    E --> F[Install Dependencies]
-    F --> G[Run Automated Tests]
-    G -->|Tests Passed| H[Login to Docker Hub]
-    G -->|Tests Failed| I[Stop Pipeline]
-    H --> J[Build Docker Image]
-    J --> K[Push Image to Docker Hub]
-    K --> L[Published Docker Image]
-    L --> M[Pull and Run Container Locally]
+    A["Developer"] -->|"Git Push"| B["GitHub Repository"]
+    B --> C["GitHub Actions Workflow"]
+    C --> D["Checkout Repository"]
+    D --> E["Setup Node.js"]
+    E --> F["Install Dependencies"]
+    F --> G["Run Automated Tests"]
+    G -->|"Tests Passed"| H["Login to Docker Hub"]
+    G -->|"Tests Failed"| I["Stop Pipeline"]
+    H --> J["Build Docker Image"]
+    J --> K["Push Image to Docker Hub"]
+    K --> L["Published Docker Image"]
+    L --> M["Run Container Locally"]
 
-    style G fill:#166534,color:#fff
-    style K fill:#1d4ed8,color:#fff
-    style I fill:#991b1b,color:#fff
-    style M fill:#166534,color:#fff
-```
 
 ## Technologies Used
 
