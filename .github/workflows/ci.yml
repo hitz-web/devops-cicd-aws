@@ -35,3 +35,6 @@ jobs:
 
       - name: Run Application Tests
         run: npm test
+
+      - name: Build Docker Image
+        run: docker build -t devops-cicd-app:${{ github.sha }} .
